@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Coast GP — a six-car, three-lap top-down racing game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10131a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pedal {
+    position: fixed; bottom: 18px; z-index: 5;
+    width: 76px; height: 76px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    background: rgba(10,14,22,0.55); color: #fff;
+    font: 800 13px Arial, sans-serif; text-align: center;
+    display: none; align-items: center; justify-content: center;
+    user-select: none; -webkit-user-select: none; touch-action: none;
+  }
+  .pedal:active { background: rgba(255,179,71,0.7); }
+  #pedal-left { left: 18px; }
+  #pedal-right { left: 108px; }
+  #pedal-gas { right: 108px; background: rgba(126,224,129,0.35); }
+  #pedal-brake { right: 18px; background: rgba(229,72,77,0.35); }
+  body.touch .pedal { display: flex; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Sunset Coast GP: six cars race three laps around a coastal circuit"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<button class="pedal" id="pedal-left" aria-label="Steer left">◀</button>
+<button class="pedal" id="pedal-right" aria-label="Steer right">▶</button>
+<button class="pedal" id="pedal-gas" aria-label="Accelerate">GAS</button>
+<button class="pedal" id="pedal-brake" aria-label="Brake">BRAKE</button>
+<script>
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) document.body.classList.add('touch');
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
